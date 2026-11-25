@@ -22,6 +22,8 @@ Use this workflow when the user invokes the skill, requests an image API or rela
 
 Use the matching tool on the registered `image2-api` server when available. Use the CLI if that server is unavailable or the request needs options the tool does not expose, such as strict prompt review or transparent edits. Keep any transport the user explicitly requires. Check the tool schema or script `--help` before adding optional arguments. See [setup and requirements](references/integration.md).
 
+**Credentials**: stored in `~/.agents/skills/image2-api/.env` (auto-loaded by scripts; see `.env.example` for `IMAGE_API_KEY`, `IMAGE_API_BASE_URL`, `IMAGE_API_MODEL`, `IMAGE_API_MODEL_FAMILY`, and multi-provider variables). Never print or echo keys.
+
 ## Choose format and model
 
 - **Still image.** Use the configured image model and default PNG. Preserve a model or format the user explicitly requests. For transparency, use PNG or WebP with `background=transparent`.

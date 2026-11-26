@@ -15,7 +15,7 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Windows PowerShell 可用 `Copy-Item .env.example .env`。在本机编辑 `.env`，填写 API 地址、密钥和服务商实际提供的模型。使用第三方模型别名时，将 `IMAGE_API_MODEL_FAMILY` 设为对应的模型系列。多服务商配置见 [API 兼容性说明](references/api-compatibility.md#multi-provider-fallback)。
+Windows PowerShell 可用 `Copy-Item .env.example .env`。在本机编辑 `.env`，填写 API 地址、密钥和服务商实际提供的模型。使用第三方模型别名时，将 `IMAGE_API_MODEL_FAMILY` 设为对应的模型系列。非空的 shell 变量优先；空白配置值视为未设置，允许从后续 `.env` 文件或默认值补齐。多服务商配置见 [API 兼容性说明](references/api-compatibility.md#multi-provider-fallback)。
 
 ```bash
 python scripts/doctor.py --json

@@ -62,7 +62,7 @@ def _load_env_files() -> None:
     1. If dotenv is not installed, raise a clear error instead of silently
        skipping — otherwise callers see "key not found" with no clue why.
     2. Use override=False so user-exported shell vars win, BUT treat
-       empty-string exports as "unset" so a stray `export IMAGE_API_KEY=`
+       blank exports as "unset" so a stray `export IMAGE_API_KEY=`
        doesn't shadow the real value from .env.
     3. Always load the skill-root .env; cwd/.env is an optional add-on.
     """
@@ -72,6 +72,13 @@ def _load_env_files() -> None:
             f"({sys.executable}). The image2-api skill needs it to load .env. "
             "Fix: pip install python-dotenv  (or run: python scripts/doctor.py)"
         )
+    def discard_blank_config() -> None:
+        for name in list(os.environ):
+            if name.startswith("IMAGE_API_") or name == "OPENAI_API_KEY":
+                if not os.environ[name].strip():
+                    del os.environ[name]
+
+    discard_blank_config()
     skill_root = _resolve_skill_root()
     candidates = [skill_root / ".env", Path.cwd() / ".env"]
     seen: set[Path] = set()
@@ -82,16 +89,9 @@ def _load_env_files() -> None:
             continue
         if path not in seen and path.is_file():
             load_dotenv(path, override=False)
+            # A blank file entry is also unset for subsequent files/defaults.
+            discard_blank_config()
             seen.add(path)
-
-    # Defense against stray empty-string exports: if any IMAGE_API_*_KEY is
-    # set in the environment but empty, treat it as unset so the .env value
-    # (which load_dotenv did NOT override) is what os.getenv sees.
-    # This is the most common silent cause of "key not found" in new sessions.
-    for env_name in list(os.environ):
-        if env_name.startswith("IMAGE_API_") and env_name.endswith("_KEY"):
-            if not os.environ[env_name].strip():
-                del os.environ[env_name]
 
 
 def _env_bool(name: str, default: bool) -> bool:

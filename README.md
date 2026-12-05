@@ -1,5 +1,20 @@
 # image2-api
 
+<!-- techdou-show:begin -->
+
+![Image 2 API — 生成和编辑图片素材](.github/readme/techdou-show.webp)
+
+通过已配置的图片接口生成或编辑素材，服务商支持时还可生成原生 GIF 和可编辑 SVG。
+
+[查看项目封面提示词示例](examples/briefs/open-source-project-hero.json)
+
+**可以这样问**
+
+> 帮我离线审查这段生图提示词，看看主体、构图和画面里的文字有没有说清楚。
+
+<!-- techdou-show:end -->
+
+
 面向 Agent 的生图 API Skill。通过 OpenAI 兼容的 Images API 或用户配置的中转生成、编辑图片，支持 CLI 和可选的 stdio MCP 服务。普通生图使用已配置的模型，默认输出 PNG。明确要求时，可用 GPT Image 2.6 生成原生 GIF 或可编辑 SVG。
 
 [English quick start](#english-quick-start) · [Skill 入口](SKILL.md) · [变更记录](CHANGELOG.md)
